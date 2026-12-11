@@ -53,13 +53,14 @@
                     <?= csrf_field() ?>
 
                     <div class="mb-3">
-                        <label class="form-label" for="kode_aset">Kode aset</label>
+                        <label class="form-label" for="kode_aset">Kode aset<span class="bintang-wajib" aria-hidden="true">*</span></label>
                         <input
                             id="kode_aset"
                             name="kode_aset"
                             type="text"
                             maxlength="20"
                             value="<?= esc($kode) ?>"
+                            required
                             placeholder="PC001"
                             class="<?= $kelas('kode_aset') ?>"
                             <?= isset($galat['kode_aset']) ? 'aria-invalid="true" aria-describedby="err-kode"' : '' ?>
@@ -71,13 +72,14 @@
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label" for="nama_aset">Nama aset</label>
+                        <label class="form-label" for="nama_aset">Nama aset<span class="bintang-wajib" aria-hidden="true">*</span></label>
                         <input
                             id="nama_aset"
                             name="nama_aset"
                             type="text"
                             maxlength="150"
                             value="<?= esc($nama) ?>"
+                            required
                             placeholder="Komputer admin rekam medis"
                             class="<?= $kelas('nama_aset') ?>"
                             <?= isset($galat['nama_aset']) ? 'aria-invalid="true" aria-describedby="err-nama"' : '' ?>
@@ -89,13 +91,14 @@
 
                     <div class="row">
                         <div class="col-md-6 mb-3">
-                            <label class="form-label" for="lokasi">Lokasi</label>
+                            <label class="form-label" for="lokasi">Lokasi<span class="bintang-wajib" aria-hidden="true">*</span></label>
                             <input
                                 id="lokasi"
                                 name="lokasi"
                                 type="text"
                                 maxlength="100"
                                 value="<?= esc($lokasi) ?>"
+                                required
                                 placeholder="Ruang Rekam Medis"
                                 class="<?= $kelas('lokasi') ?>"
                                 <?= isset($galat['lokasi']) ? 'aria-invalid="true" aria-describedby="err-lokasi"' : '' ?>
@@ -105,10 +108,11 @@
                             <?php endif ?>
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label class="form-label" for="kondisi">Kondisi</label>
+                            <label class="form-label" for="kondisi">Kondisi<span class="bintang-wajib" aria-hidden="true">*</span></label>
                             <select
                                 id="kondisi"
                                 name="kondisi"
+                                required
                                 class="<?= isset($galat['kondisi']) ? 'form-select is-invalid' : 'form-select' ?>"
                                 <?= isset($galat['kondisi']) ? 'aria-invalid="true" aria-describedby="err-kondisi"' : '' ?>
                             >

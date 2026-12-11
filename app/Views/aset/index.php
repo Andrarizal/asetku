@@ -249,11 +249,11 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 class="modal-title h5" id="judul-hapus">Hapus aset ini?</h2>
+                <h2 class="modal-title h5" id="judul-hapus">Yakin mau menghapus aset ini?</h2>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
             <div class="modal-body">
-                Data <strong data-isi-kode></strong> — <span data-isi-nama></span> akan dihapus dan tidak bisa dikembalikan.
+                Aset bernama <strong data-isi-nama></strong> dengan kode <strong data-isi-kode></strong> akan hilang dari daftar. Setelah dihapus, data ini tidak bisa dikembalikan.
             </div>
             <div class="modal-footer flex-column flex-sm-row">
                 <button class="btn btn-outline-secondary w-100 w-sm-auto" type="button" data-batal data-bs-dismiss="modal">Batal</button>
