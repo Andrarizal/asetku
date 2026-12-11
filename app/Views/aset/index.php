@@ -33,12 +33,12 @@
     $semuaAktif  = $filter['kondisi'] === '' && $filter['lokasi'] === '' && $filter['q'] === '';
 ?>
 
-<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+<div class="d-flex flex-column flex-sm-row flex-wrap justify-content-between align-items-stretch align-items-sm-start gap-3 mb-4">
     <div>
         <h1 class="h3 mb-1">Daftar aset IT</h1>
         <p class="text-secondary mb-0">Komputer, printer, switch, keyboard, dan perangkat lain yang dicatat unit IT.</p>
     </div>
-    <a class="btn btn-primary" href="<?= site_url('aset/tambah') ?>">Tambah aset</a>
+    <a class="btn btn-primary w-100 w-sm-auto" href="<?= site_url('aset/tambah') ?>">Tambah aset</a>
 </div>
 
 <div class="row g-3 mb-3" aria-label="Ringkasan aset">
@@ -78,12 +78,12 @@
 
 <form class="card shadow-sm mb-3" method="get" action="<?= site_url('/') ?>">
     <div class="card-body">
-        <div class="row g-3 align-items-end">
-            <div class="col-lg-5">
+        <div class="row g-3 align-items-end saring-baris">
+            <div class="col-12 col-lg">
                 <label class="form-label" for="q">Cari</label>
                 <input class="form-control" id="q" type="search" name="q" value="<?= esc($filter['q']) ?>" placeholder="Kode, nama, lokasi, atau keterangan">
             </div>
-            <div class="col-md-4 col-lg-2">
+            <div class="col-12 col-sm-6 col-lg-auto saring-pilih">
                 <label class="form-label" for="kondisi-saring">Kondisi</label>
                 <select class="form-select" id="kondisi-saring" name="kondisi">
                     <option value="">Semua</option>
@@ -91,7 +91,7 @@
                     <option value="rusak"<?= $filter['kondisi'] === 'rusak' ? ' selected' : '' ?>>Rusak</option>
                 </select>
             </div>
-            <div class="col-md-4 col-lg-3">
+            <div class="col-12 col-sm-6 col-lg-auto saring-pilih">
                 <label class="form-label" for="lokasi-saring">Lokasi</label>
                 <select class="form-select" id="lokasi-saring" name="lokasi">
                     <option value="">Semua lokasi</option>
@@ -103,9 +103,9 @@
                     <?php endif ?>
                 </select>
             </div>
-            <div class="col-md-4 col-lg-2 d-flex gap-2">
-                <button class="btn btn-primary" type="submit">Terapkan</button>
-                <a class="btn btn-outline-secondary" href="<?= site_url('/') ?>">Reset</a>
+            <div class="col-12 col-sm-auto saring-tombol d-flex gap-2">
+                <button class="btn btn-primary flex-fill" type="submit">Terapkan</button>
+                <a class="btn btn-outline-secondary flex-fill" href="<?= site_url('/') ?>">Reset</a>
             </div>
         </div>
         <input type="hidden" name="sort" value="<?= esc($filter['sort']) ?>">
@@ -117,16 +117,8 @@
     <div class="col-xl-9">
         <div class="card shadow-sm">
             <div class="card-body">
-                <p class="text-secondary small mb-3">
-                    <?php if ($totalSaring === 0) : ?>
-                        Tidak ada baris untuk ditampilkan.
-                    <?php else : ?>
-                        Menampilkan <?= esc((string) $dari) ?>–<?= esc((string) $sampai) ?> dari <?= esc((string) $totalSaring) ?> aset<?= $adaSaring ? ' hasil saringan' : '' ?>.
-                    <?php endif ?>
-                </p>
-
-                <div class="table-responsive">
-                    <table class="table table-hover align-middle mb-0">
+                <div class="table-responsive tabel-aset-wrap">
+                    <table class="table table-hover align-middle mb-0 tabel-aset">
                         <thead class="table-light">
                             <tr>
                                 <th class="text-nowrap"><a class="link-dark link-underline-opacity-0" href="<?= esc($tautanUrut('id')) ?>">ID<?= esc($tandaUrut('id')) ?></a></th>
@@ -143,7 +135,7 @@
                         <tbody>
                             <?php if ($baris === []) : ?>
                                 <tr>
-                                    <td class="text-center text-secondary py-4" colspan="9">
+                                    <td class="text-center text-secondary py-4 td-kosong" colspan="9">
                                         <?php if ($statistik['total'] === 0) : ?>
                                             Belum ada aset. Mulai dengan menambah perangkat pertama.
                                         <?php else : ?>
@@ -155,27 +147,30 @@
 
                             <?php foreach ($baris as $row) : ?>
                                 <tr>
-                                    <td class="text-secondary"><?= esc((string) $row['id']) ?></td>
-                                    <td class="fw-semibold"><?= esc($row['kode_aset']) ?></td>
-                                    <td><?= esc($row['nama_aset']) ?></td>
-                                    <td><?= esc($row['lokasi']) ?></td>
-                                    <td>
+                                    <td class="text-secondary" data-label="ID"><span class="nilai-sel"><?= esc((string) $row['id']) ?></span></td>
+                                    <td class="fw-semibold" data-label="Kode"><span class="nilai-sel"><?= esc($row['kode_aset']) ?></span></td>
+                                    <td data-label="Nama aset"><span class="nilai-sel"><?= esc($row['nama_aset']) ?></span></td>
+                                    <td data-label="Lokasi"><span class="nilai-sel"><?= esc($row['lokasi']) ?></span></td>
+                                    <td data-label="Kondisi">
                                         <?php if ($row['kondisi'] === 'baik') : ?>
                                             <span class="badge text-bg-success">Baik</span>
                                         <?php else : ?>
                                             <span class="badge text-bg-danger">Rusak</span>
                                         <?php endif ?>
                                     </td>
-                                    <td class="text-secondary small">
-                                        <?php if ($row['keterangan'] === null || $row['keterangan'] === '') : ?>
-                                            —
-                                        <?php else : ?>
-                                            <?= nl2br(esc($row['keterangan'])) ?>
-                                        <?php endif ?>
+                                    <td class="text-secondary small" data-label="Keterangan">
+                                        <span class="nilai-sel">
+                                            <?php if ($row['keterangan'] === null || $row['keterangan'] === '') : ?>
+                                                —
+                                            <?php else : ?>
+                                                <?= nl2br(esc($row['keterangan'])) ?>
+                                            <?php endif ?>
+                                        </span>
                                     </td>
-                                    <td class="text-nowrap small"><?= esc(date('d/m/Y H:i', strtotime($row['created_at']))) ?></td>
-                                    <td class="text-nowrap small"><?= esc(date('d/m/Y H:i', strtotime($row['update_at']))) ?></td>
-                                    <td class="text-nowrap">
+                                    <td class="text-nowrap small" data-label="Dibuat"><span class="nilai-sel"><?= esc(date('d/m/Y H:i', strtotime($row['created_at']))) ?></span></td>
+                                    <td class="text-nowrap small" data-label="Diubah"><span class="nilai-sel"><?= esc(date('d/m/Y H:i', strtotime($row['update_at']))) ?></span></td>
+                                    <td class="text-nowrap td-aksi" data-label="Aksi">
+                                        <span class="nilai-sel aksi-sel">
                                         <a
                                             class="btn btn-sm btn-outline-primary"
                                             href="<?= site_url('aset/ubah/' . $row['id']) ?>"
@@ -200,6 +195,7 @@
                                                 aria-label="Hapus"
                                             ><i class="bi bi-trash"></i></button>
                                         </form>
+                                        </span>
                                     </td>
                                 </tr>
                             <?php endforeach ?>
@@ -207,9 +203,18 @@
                     </table>
                 </div>
 
-                <?php if ($pager->getPageCount() > 1) : ?>
-                    <?= $pager->links('default', 'aset') ?>
-                <?php endif ?>
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-stretch align-items-sm-center gap-2 mt-3">
+                    <p class="text-secondary small mb-0">
+                        <?php if ($totalSaring === 0) : ?>
+                            Tidak ada baris untuk ditampilkan.
+                        <?php else : ?>
+                            Menampilkan <?= esc((string) $dari) ?>–<?= esc((string) $sampai) ?> dari <?= esc((string) $totalSaring) ?> aset<?= $adaSaring ? ' hasil saringan' : '' ?>.
+                        <?php endif ?>
+                    </p>
+                    <?php if ($pager->getPageCount() > 1) : ?>
+                        <?= $pager->links('default', 'aset') ?>
+                    <?php endif ?>
+                </div>
             </div>
         </div>
     </div>
@@ -224,9 +229,9 @@
                     <ul class="list-group list-group-flush">
                         <?php foreach ($daftarLokasi as $item) : ?>
                             <li class="list-group-item px-0">
-                                <a class="d-flex justify-content-between text-decoration-none" href="<?= site_url('/') . '?' . http_build_query(['lokasi' => $item['lokasi']]) ?>">
-                                    <span><?= esc($item['lokasi']) ?></span>
-                                    <span class="fw-semibold"><?= esc((string) $item['jumlah']) ?></span>
+                                <a class="d-flex justify-content-between gap-3 text-decoration-none" href="<?= site_url('/') . '?' . http_build_query(['lokasi' => $item['lokasi']]) ?>">
+                                    <span class="text-break"><?= esc($item['lokasi']) ?></span>
+                                    <span class="fw-semibold flex-shrink-0"><?= esc((string) $item['jumlah']) ?></span>
                                 </a>
                                 <?php if ((int) $item['rusak'] > 0) : ?>
                                     <div class="small text-danger"><?= esc((string) (int) $item['rusak']) ?> rusak</div>
@@ -250,9 +255,9 @@
             <div class="modal-body">
                 Data <strong data-isi-kode></strong> — <span data-isi-nama></span> akan dihapus dan tidak bisa dikembalikan.
             </div>
-            <div class="modal-footer">
-                <button class="btn btn-outline-secondary" type="button" data-batal data-bs-dismiss="modal">Batal</button>
-                <button class="btn btn-danger" type="button" data-ya>Ya, hapus</button>
+            <div class="modal-footer flex-column flex-sm-row">
+                <button class="btn btn-outline-secondary w-100 w-sm-auto" type="button" data-batal data-bs-dismiss="modal">Batal</button>
+                <button class="btn btn-danger w-100 w-sm-auto" type="button" data-ya>Ya, hapus</button>
             </div>
         </div>
     </div>

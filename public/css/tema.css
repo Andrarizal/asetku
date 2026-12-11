@@ -17,8 +17,21 @@ body {
     border-bottom: 3px solid #00903c;
 }
 
+.navbar-aset > .container {
+    flex-wrap: wrap;
+    row-gap: 0.15rem;
+}
+
 .navbar-aset .navbar-brand {
     color: #240c6c;
+    white-space: normal;
+    line-height: 1.2;
+    margin-right: auto;
+    min-width: 0;
+}
+
+.navbar-aset .navbar-brand span {
+    min-width: 0;
 }
 
 .logo-nav {
@@ -72,4 +85,129 @@ body {
 .form-select:focus {
     border-color: #b7a6dc;
     box-shadow: 0 0 0 0.2rem rgba(36, 12, 108, 0.2);
+}
+
+.pagination-aset {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+}
+
+@media (min-width: 576px) {
+    .pagination-aset {
+        justify-content: flex-end;
+    }
+}
+
+.saring-baris > [class*="col"]:not(.saring-pilih):not(.saring-tombol) {
+    min-width: 0;
+}
+
+.saring-baris .form-control,
+.saring-baris .form-select {
+    min-width: 0;
+    width: 100%;
+}
+
+.saring-pilih {
+    min-width: 10.5rem;
+}
+
+.saring-tombol {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+}
+
+@media (max-width: 575.98px) {
+    .saring-tombol {
+        flex: 0 0 100%;
+        width: 100%;
+    }
+}
+
+@media (min-width: 576px) {
+    .w-sm-auto {
+        width: auto !important;
+    }
+}
+
+.aksi-sel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+@media (max-width: 575.98px) {
+    .navbar-aset .navbar-text {
+        display: none;
+    }
+
+    .logo-nav {
+        width: 36px;
+        height: 36px;
+    }
+
+    .pagination-aset .page-link {
+        padding: 0.35rem 0.6rem;
+        font-size: 0.875rem;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .tabel-aset-wrap {
+        overflow: visible;
+    }
+
+    .tabel-aset thead {
+        display: none;
+    }
+
+    .tabel-aset,
+    .tabel-aset tbody,
+    .tabel-aset tr,
+    .tabel-aset td {
+        display: block;
+        width: 100%;
+    }
+
+    .tabel-aset tr {
+        border: 1px solid #e7e0d4;
+        border-radius: 0.75rem;
+        padding: 0.35rem 0.9rem 0.55rem;
+        margin-bottom: 0.75rem;
+        background: #fff;
+    }
+
+    .tabel-aset td {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 0.75rem;
+        border: 0;
+        padding: 0.4rem 0;
+        text-align: right;
+        white-space: normal;
+    }
+
+    .tabel-aset td::before {
+        content: attr(data-label);
+        flex: 0 0 38%;
+        font-weight: 600;
+        color: #6b5a48;
+        text-align: left;
+    }
+
+    .tabel-aset .nilai-sel {
+        min-width: 0;
+        text-align: right;
+    }
+
+    .tabel-aset td.td-kosong {
+        display: block;
+        text-align: center;
+    }
+
+    .tabel-aset td.td-kosong::before {
+        content: none;
+    }
 }

@@ -8,8 +8,8 @@ use CodeIgniter\Pager\PagerRenderer;
 $pager->setSurroundCount(1);
 ?>
 
-<nav class="mt-3" aria-label="Halaman daftar aset">
-    <ul class="pagination justify-content-center mb-0">
+<nav aria-label="Halaman daftar aset">
+    <ul class="pagination pagination-aset justify-content-center justify-content-sm-end mb-0">
         <?php if ($pager->hasPrevious()) : ?>
             <li class="page-item"><a class="page-link" href="<?= $pager->getFirst() ?>">Awal</a></li>
             <li class="page-item"><a class="page-link" href="<?= $pager->getPrevious() ?>" rel="prev">Sebelumnya</a></li>

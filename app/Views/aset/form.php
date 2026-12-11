@@ -33,13 +33,13 @@
 
 <div class="row justify-content-center">
     <div class="col-lg-8">
-        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+        <div class="d-flex flex-column flex-sm-row flex-wrap justify-content-between align-items-stretch align-items-sm-start gap-3 mb-3">
             <div>
                 <h1 class="h3 mb-1"><?= $mode === 'ubah' ? 'Ubah aset' : 'Tambah aset' ?></h1>
                 <p class="text-secondary mb-0">Kode, nama, dan lokasi wajib diisi. Kondisi hanya baik atau rusak. Kode aset tidak boleh kembar.</p>
             </div>
             <?php if ($mode === 'ubah') : ?>
-                <a class="btn btn-outline-secondary" href="<?= site_url('/') ?>">Kembali</a>
+                <a class="btn btn-outline-secondary w-100 w-sm-auto" href="<?= site_url('/') ?>">Kembali</a>
             <?php endif ?>
         </div>
 
@@ -140,10 +140,10 @@
                         <?php endif ?>
                     </div>
 
-                    <div class="d-flex gap-2">
-                        <button class="btn btn-primary" type="submit"><?= $mode === 'ubah' ? 'Simpan perubahan' : 'Simpan aset' ?></button>
+                    <div class="d-flex flex-column flex-sm-row gap-2">
+                        <button class="btn btn-primary w-100 w-sm-auto" type="submit"><?= $mode === 'ubah' ? 'Simpan perubahan' : 'Simpan aset' ?></button>
                         <?php if ($mode === 'tambah') : ?>
-                            <a class="btn btn-outline-secondary" href="<?= site_url('/') ?>">Batal</a>
+                            <a class="btn btn-outline-secondary w-100 w-sm-auto" href="<?= site_url('/') ?>">Batal</a>
                         <?php endif ?>
                     </div>
                 </form>
